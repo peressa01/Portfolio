@@ -443,25 +443,47 @@
   const heroBg    = $('.hero__bg');
 
   const parImgs = $$('[data-parallax]');
+
+  /* Hero: eased follow instead of 1:1 with scrollY, so mouse-wheel steps
+     (≈100px each) glide instead of jumping. GPU-only transforms. */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let heroCur = window.scrollY, heroRaf = 0;
+  const paintHero = (y) => {
+    const vh = window.innerHeight;
+    if (y > vh * 1.4) return; // hero is off-screen: nothing to paint
+    if (heroBgImg) heroBgImg.style.transform = `translate3d(0, ${(y * 0.3).toFixed(2)}px, 0) scale(${(1.05 + Math.min(y, vh) * 0.00005).toFixed(4)})`;
+    if (heroStar)  heroStar.style.transform  = `translate3d(0, ${(y * 0.55).toFixed(2)}px, 0) rotate(${(y * 0.4).toFixed(2)}deg)`;
+    if (heroTitle) heroTitle.style.transform = `translate3d(0, ${(y * -0.08).toFixed(2)}px, 0)`;
+    if (heroBg) heroBg.style.opacity = (1 - Math.min(y, vh) / vh * 0.6).toFixed(3);
+  };
+  const heroTick = () => {
+    const target = window.scrollY;
+    heroCur += (target - heroCur) * 0.14;
+    if (Math.abs(target - heroCur) < 0.3) heroCur = target;
+    paintHero(heroCur);
+    heroRaf = heroCur !== target ? requestAnimationFrame(heroTick) : 0;
+  };
+  // easing only smooths the existing parallax (no extra motion), so it runs
+  // even with reduced-motion on — Windows often reports it by default.
+  const kickHero = () => {
+    if (!heroRaf) heroRaf = requestAnimationFrame(heroTick);
+  };
+
   const updateParallax = () => {
-    const y = state.y;
+    kickHero();
 
-    if (heroBgImg) heroBgImg.style.transform = `translateY(${y * 0.3}px) scale(${1.05 + y * 0.00005})`;
-    if (heroStar)  heroStar.style.transform  = `translateY(${y * 0.55}px) rotate(${y * 0.4}deg)`;
-    if (heroTitle) heroTitle.style.transform = `translateY(${y * -0.08}px)`;
-    if (heroBg && y < window.innerHeight) {
-      heroBg.style.opacity = 1 - y / window.innerHeight * 0.6;
-    }
-
-    parImgs.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      const vp = window.innerHeight;
+    // read all rects first, then write (avoids layout thrashing)
+    const vp = window.innerHeight;
+    const reads = parImgs.map((el) => el.getBoundingClientRect());
+    parImgs.forEach((el, i) => {
+      const rect = reads[i];
+      if (rect.bottom < -200 || rect.top > vp + 200) return; // off-screen
       const center = rect.top + rect.height / 2;
       const offset = (center - vp / 2) / vp;
       const strength = parseFloat(el.dataset.parallax || '30');
       const ty = -offset * strength;
       const img = el.querySelector('img') || el;
-      img.style.transform = `translate3d(0, ${ty}px, 0) scale(1.08)`;
+      img.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(1.08)`;
     });
   };
 
