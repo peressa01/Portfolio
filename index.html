@@ -2300,7 +2300,7 @@ body.lb-open { overflow: hidden; }
 .expl-styles__head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
 .expl-rail {
   margin-top: 48px;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1080px;
 }
 .expl-rail .expl-card.reveal { transition-delay: calc(var(--i, 0) * 90ms); }
 
@@ -2321,7 +2321,7 @@ body.lb-open { overflow: hidden; }
 .expl-steps p { font-size: 14.5px; line-height: 1.5; color: rgba(244,239,227,0.7); max-width: 30ch; }
 
 @media (max-width: 1100px) {
-  .expl-rail { grid-template-columns: repeat(5, minmax(220px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
+  .expl-rail { grid-template-columns: repeat(3, minmax(220px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
   .expl-rail .expl-card { scroll-snap-align: start; }
   .expl-steps { grid-template-columns: 1fr 1fr; row-gap: 32px; }
   .expl-steps li:nth-child(3) { padding-left: 0; border-left: 0; }
@@ -2335,7 +2335,7 @@ body.lb-open { overflow: hidden; }
   .expl-feature__points b { min-width: 110px; }
 }
 @media (max-width: 560px) {
-  .expl-rail { grid-template-columns: repeat(5, 72vw); }
+  .expl-rail { grid-template-columns: repeat(3, 72vw); }
   .expl-steps { grid-template-columns: 1fr; }
   .expl-steps li, .expl-steps li + li { padding-left: 0; border-left: 0; }
 }
@@ -2848,10 +2848,10 @@ body.lb-open { overflow: hidden; }
   <div class="expl-styles">
     <div class="expl-styles__head">
       <div>
-        <div class="subsec__sub">Cinco estilos · un mismo método</div>
+        <div class="subsec__sub">Tres estilos · un mismo método</div>
         <h3 class="subsec__title" style="margin-top:10px">Elegí cómo <em>se cuenta.</em></h3>
       </div>
-      <p class="subsec__copy">Del 3D tipo animación al motion editorial o a los personajes generados con IA: el estilo se elige según la marca y lo que hay que explicar. Estos los hice para UADE.</p>
+      <p class="subsec__copy">Del 3D tipo animación al motion editorial o a los personajes generados con IA: el estilo se elige según la marca y lo que hay que explicar.</p>
     </div>
 
     <div class="expl-rail">
@@ -2859,36 +2859,24 @@ body.lb-open { overflow: hidden; }
         <video class="video-card__poster" data-src="media/regla-3-30-300.mp4" poster="media/regla-3-30-300.jpg" muted playsinline loop preload="none"></video>
         <div class="video-card__overlay">
           <span class="video-card__tag">3D animado</span>
-          <div class="expl-card__foot"><p class="expl-card__title">La regla 3-30-300</p><span class="expl-card__client">UADE · Arquitectura</span></div>
-        </div>
-      </article>
-      <article class="video-card expl-card reveal" data-video="media/internacional.mp4">
-        <video class="video-card__poster" data-src="media/internacional.mp4" poster="media/internacional.jpg" muted playsinline loop preload="none"></video>
-        <div class="video-card__overlay">
-          <span class="video-card__tag">Motion 3D</span>
-          <div class="expl-card__foot"><p class="expl-card__title">Experiencia internacional</p><span class="expl-card__client">UADE · Internacional</span></div>
+          <div class="expl-card__foot"><p class="expl-card__title">La regla 3-30-300</p><span class="expl-card__client">Ciudad · Urbanismo</span></div>
         </div>
       </article>
       <article class="video-card expl-card reveal" data-video="media/psicologia.mp4">
         <video class="video-card__poster" data-src="media/psicologia.mp4" poster="media/psicologia.jpg" muted playsinline loop preload="none"></video>
         <div class="video-card__overlay">
           <span class="video-card__tag">Personajes IA</span>
-          <div class="expl-card__foot"><p class="expl-card__title">Psicología vs. Comportamiento</p><span class="expl-card__client">UADE · Carreras</span></div>
+          <div class="expl-card__foot"><p class="expl-card__title">Psicología vs. Comportamiento</p><span class="expl-card__client">Conducta · Decisiones</span></div>
         </div>
       </article>
       <article class="video-card expl-card reveal" data-video="media/ingenierias.mp4">
         <video class="video-card__poster" data-src="media/ingenierias.mp4" poster="media/ingenierias.jpg" muted playsinline loop preload="none"></video>
         <div class="video-card__overlay">
           <span class="video-card__tag">Íconos animados</span>
-          <div class="expl-card__foot"><p class="expl-card__title">Cinco ingenierías</p><span class="expl-card__client">UADE · Ingeniería</span></div>
+          <div class="expl-card__foot"><p class="expl-card__title">Cinco ingenierías</p><span class="expl-card__client">Ingeniería · Oficios</span></div>
         </div>
       </article>
-      <article class="video-card expl-card reveal" data-video="media/cielo-azul.mp4">
-        <video class="video-card__poster" data-src="media/cielo-azul.mp4" poster="media/cielo-azul.jpg" muted playsinline loop preload="none"></video>
-        <div class="video-card__overlay">
-          <span class="video-card__tag">Cinemático</span>
-          <div class="expl-card__foot"><p class="expl-card__title">¿Por qué el cielo es azul?</p><span class="expl-card__client">UADE · Ciencia</span></div>
-        </div>
+    </div>
       </article>
     </div>
   </div>
